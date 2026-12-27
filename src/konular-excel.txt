@@ -1,0 +1,700 @@
+// Biçim: AGENTS.md içinde anlatılıyor.
+// # Program | Kategori | Başlık | anahtar kelimeler
+// > Türkçe menü yolu || İngilizce menü yolu     - adım     = formül :: açıklama     * örnek     ! dikkat
+
+# E | Hesaplama | Sayıları toplama (TOPLA) | topla toplam toplama sum otomatik toplam alt alta sütun toplamı ekle
+> Giriş → Otomatik Toplam (Σ) || Home → AutoSum (Σ)
+- Sonucun yazılacağı hücreye tıklayın (genelde sayıların hemen altı).
+- Otomatik Toplam (Σ) düğmesine basın.
+- Kesik çizgili çerçeve doğru sayıları kapsıyorsa Enter'a basın, kapsamıyorsa fareyle doğru alanı seçin.
+= =TOPLA(A2:A100) :: A2'den A100'e kadar olan sayıları toplar
+= =TOPLA(A2:A100;C2:C100) :: İki ayrı alanı birlikte toplar
+! Sonuç 0 çıkıyorsa sayılar metin olarak kayıtlıdır. "Metin olarak duran sayıları sayıya çevirme" konusuna bakın.
+
+# E | Hesaplama | Çıkarma, çarpma ve bölme | eksi çıkar fark çarp çarpım böl bölme dört işlem hesap makinesi
+- Sonuç hücresine = yazın, birinci hücreye tıklayın, işareti yazın, ikinci hücreye tıklayıp Enter'a basın.
+= =A2-B2 :: Çıkarma
+= =A2*B2 :: Çarpma
+= =A2/B2 :: Bölme
+= =(A2+B2)*C2 :: Önce toplama yapılsın istiyorsanız parantez kullanın
+! Bölen hücre boş ya da 0 ise #SAYI/0! hatası çıkar.
+
+# E | Hesaplama | Yüzde hesaplama | yüzde oran indirim artış zam iskonto percent yüzdesi kaç
+= =A2*20/100 :: A2'nin yüzde 20'si
+= =A2+A2*20/100 :: A2'ye yüzde 20 zam
+= =A2-A2*20/100 :: A2'den yüzde 20 indirim
+= =B2/A2 :: B2, A2'nin yüzde kaçı (hücreyi Yüzde biçimine getirin)
+= =(B2-A2)/A2 :: A2'den B2'ye yüzde kaç değişmiş (hücreyi Yüzde biçimine getirin)
+- Sonucu yüzde olarak göstermek için Giriş sekmesindeki % düğmesine basın.
+
+# E | Hesaplama | KDV ekleme ve KDV ayırma | kdv vergi dahil hariç matrah fatura
+= =A2*0,20 :: KDV tutarı (A2 = KDV hariç fiyat, oran yüzde 20)
+= =A2*1,20 :: KDV dahil fiyat
+= =A2/1,20 :: KDV dahil fiyattan KDV'siz fiyatı bulma
+= =A2-A2/1,20 :: KDV dahil fiyatın içindeki KDV tutarı
+* 1.200 TL KDV dahil fiyat → KDV'siz 1.000 TL, KDV 200 TL
+! Oran yüzde 10 ise 1,20 yerine 1,10; yüzde 1 ise 1,01 yazın.
+
+# E | Hesaplama | Ortalama bulma (ORTALAMA) | ortalama average not ortalaması
+= =ORTALAMA(A2:A100) :: Ortalama (boş hücreler sayılmaz, 0 yazanlar sayılır)
+= =EĞERORTALAMA(A2:A100;">0") :: Sıfırları katmadan ortalama
+= =EĞERORTALAMA(A2:A100;"Ankara";C2:C100) :: A sütununda Ankara yazanların C sütunundaki ortalaması
+
+# E | Hesaplama | En büyük ve en küçük değeri bulma | en büyük en küçük en yüksek en düşük maksimum minimum max min mak ikinci
+= =MAK(A2:A100) :: En büyük sayı
+= =MİN(A2:A100) :: En küçük sayı
+= =BÜYÜK(A2:A100;2) :: İkinci en büyük sayı
+= =KÜÇÜK(A2:A100;2) :: İkinci en küçük sayı
+= =ÇOKEĞERMAK(C2:C100;A2:A100;"Ankara") :: A'da Ankara yazanların C'deki en büyüğü (Excel 2019 ve sonrası)
+
+# E | Hesaplama | Şarta göre toplama (ETOPLA) | etopla sumif koşullu toplama kritere göre belli olanları topla kişiye göre müşteriye göre
+= =ETOPLA(A2:A100;"Ankara";C2:C100) :: A sütununda Ankara yazan satırların C sütunundaki toplamı
+= =ETOPLA(A2:A100;E2;C2:C100) :: Aranacak değeri E2 hücresinden alır
+= =ETOPLA(C2:C100;">1000") :: 1000'den büyük sayıların toplamı
+= =ETOPLA(A2:A100;"*market*";C2:C100) :: İçinde "market" geçenlerin toplamı
+* A sütununda müşteri, C sütununda tutar varsa her müşterinin toplamını verir.
+
+# E | Hesaplama | Birden fazla şarta göre toplama (ÇOKETOPLA) | çoketopla sumifs iki şart birden çok koşul tarih aralığı toplam aya göre topla
+= =ÇOKETOPLA(C2:C100;A2:A100;"Ankara";B2:B100;"Ödendi") :: A'da Ankara VE B'de Ödendi yazanların C toplamı
+= =ÇOKETOPLA(C2:C100;B2:B100;">="&E1;B2:B100;"<="&F1) :: E1 ile F1 tarihleri arasındaki tutarların toplamı
+! Toplanacak sütun burada EN BAŞA yazılır, ETOPLA'da ise en sona.
+
+# E | Hesaplama | Dolu, boş ve sayı olan hücreleri sayma | say sayma kaç tane adet count counta bağ_değ_say boşluksay dolu boş hücre
+= =BAĞ_DEĞ_DOLU_SAY(A2:A100) :: Dolu hücre sayısı (yazı ve sayı)
+= =BAĞ_DEĞ_SAY(A2:A100) :: Yalnızca sayı olan hücreler
+= =BOŞLUKSAY(A2:A100) :: Boş hücre sayısı
+! Hızlı bakmak için hücreleri seçin, sayı ve toplam ekranın sağ altında yazar.
+
+# E | Hesaplama | Şarta göre sayma (EĞERSAY) | eğersay countif çokeğersay countifs kaç kere geçiyor kaç adet belli olanları say
+= =EĞERSAY(A2:A100;"Ankara") :: Ankara yazan kaç hücre var
+= =EĞERSAY(C2:C100;">=50") :: 50 ve üstü kaç sayı var
+= =EĞERSAY(A2:A100;"*ali*") :: İçinde "ali" geçen kaç hücre var
+= =ÇOKEĞERSAY(A2:A100;"Ankara";B2:B100;"Ödendi") :: İki şarta birden uyan kaç satır var
+
+# E | Hesaplama | Eğer formülü (EĞER) | eğer if şart koşul ise değilse geçti kaldı karşılaştırma
+= =EĞER(A2>=50;"Geçti";"Kaldı") :: A2 50 veya üstüyse Geçti, değilse Kaldı yazar
+= =EĞER(A2="";"";A2*B2) :: A2 boşsa sonucu da boş bırakır
+= =EĞER(A2>B2;"Fazla";EĞER(A2=B2;"Eşit";"Eksik")) :: Üç ihtimalli
+- Kalıp: =EĞER( şart ; doğruysa ne yazılsın ; yanlışsa ne yazılsın )
+! Yazılar tırnak içinde olmalı, sayılar tırnaksız.
+
+# E | Hesaplama | İç içe veya çok şartlı eğer (VE, YADA, ÇOKEĞER) | ve yada and or ifs iki şart birden fazla eğer iç içe harf notu
+= =EĞER(VE(A2>=50;B2>=50);"Geçti";"Kaldı") :: İki şart da doğruysa
+= =EĞER(YADA(A2="Evet";B2="Evet");"Var";"Yok") :: Şartlardan biri doğruysa
+= =ÇOKEĞER(A2>=85;"Pekiyi";A2>=70;"İyi";A2>=50;"Geçer";DOĞRU;"Kaldı") :: Birçok basamak (Excel 2019 ve sonrası)
+= =EĞER(A2>=85;"Pekiyi";EĞER(A2>=70;"İyi";EĞER(A2>=50;"Geçer";"Kaldı"))) :: Aynısının eski Excel'de çalışanı
+
+# E | Hesaplama | Sayı yuvarlama | yuvarla round kuruş küsurat ondalık virgülden sonra tam sayı aşağı yukarı
+= =YUVARLA(A2;2) :: Virgülden sonra 2 hane
+= =YUVARLA(A2;0) :: Tam sayıya yuvarlar
+= =YUKARIYUVARLA(A2;0) :: Hep yukarı
+= =AŞAĞIYUVARLA(A2;0) :: Hep aşağı
+= =KYUVARLA(A2;5) :: En yakın 5'in katı
+= =TAMSAYI(A2) :: Küsuratı atar
+! Giriş sekmesindeki "Ondalık Azalt" düğmesi yalnızca görüntüyü değiştirir, sayının kendisi aynı kalır.
+
+# E | Hesaplama | Yalnızca görünen (filtrelenmiş) satırları toplama | alttoplam subtotal filtre toplam süzülen görünen gizli satır
+= =ALTTOPLAM(109;C2:C100) :: Görünen satırların toplamı
+= =ALTTOPLAM(103;A2:A100) :: Görünen dolu satırların sayısı
+= =ALTTOPLAM(101;C2:C100) :: Görünen satırların ortalaması
+! Normal TOPLA formülü filtreye bakmaz, gizli satırları da toplar.
+
+# E | Hesaplama | Formülü aşağıya doğru çoğaltma | formül kopyala aşağı çek sürükle doldur bütün satırlara uygula tüm sütuna
+- Formülün olduğu hücreye tıklayın.
+- Hücrenin sağ alt köşesindeki küçük kareyi çift tıklayın. Yandaki sütun dolu olduğu yere kadar kendisi doldurur.
+- İsterseniz küçük kareyi basılı tutup aşağı da çekebilirsiniz.
+! Çoğaltınca sabit kalması gereken hücre kayıyorsa "Hücreyi sabitleme ($)" konusuna bakın.
+
+# E | Hesaplama | Hücreyi sabitleme ($ işareti) | sabitle dolar işareti f4 kayıyor mutlak başvuru formül kopyalayınca değişiyor
+- Formülde sabit kalacak hücre adına tıklayın (örneğin E1).
+- F4 tuşuna basın, $E$1 olur. Dizüstünde Fn+F4 gerekebilir.
+- Formülü şimdi aşağıya çoğaltın, E1 hep aynı kalır.
+= =A2*$E$1 :: A2 aşağı indikçe değişir, E1 sabit kalır
+* E1'de döviz kuru varsa bütün satırlar aynı kurla çarpılır.
+
+# E | Hesaplama | Başka sayfadan veri alma | başka sayfa sayfa2 sayfalar arası bağlantı çekme diğer sayfadan
+- Sonuç hücresine = yazın.
+- Alttan diğer sayfaya geçin, istediğiniz hücreye tıklayıp Enter'a basın.
+= =Sayfa2!A1 :: Sayfa2'nin A1 hücresi
+= ='Ocak Satış'!B5 :: Sayfa adında boşluk varsa tek tırnak gerekir
+= =TOPLA(Ocak:Aralık!B5) :: Ocak'tan Aralık'a bütün sayfaların B5 hücrelerini toplar
+
+# E | Hesaplama | Sıralama derecesi bulma (kaçıncı) | rank sıra kaçıncı derece birinci ikinci puan sıralaması
+= =RANK.EŞİT(A2;$A$2:$A$100;0) :: En büyük 1. olacak şekilde sıra
+= =RANK.EŞİT(A2;$A$2:$A$100;1) :: En küçük 1. olacak şekilde sıra
+
+# E | Hesaplama | Kredi taksiti hesaplama | kredi taksit faiz aylık ödeme pmt devresel_ödeme
+= =-DEVRESEL_ÖDEME(B2;C2;A2) :: A2 = kredi tutarı, B2 = AYLIK faiz oranı, C2 = ay sayısı
+* 100.000 TL, aylık %3, 12 ay → yaklaşık 10.046 TL
+! Bankanın eklediği vergi, sigorta ve masraflar bu hesaba dahil değildir.
+
+# E | Hesaplama | Yürüyen bakiye (kasa defteri) | bakiye gelir gider kasa cari kümülatif birikimli toplam kalan
+- A: açıklama, B: giren, C: çıkan, D: bakiye olsun.
+- D2'ye aşağıdaki formülü yazıp aşağıya çoğaltın.
+= =TOPLA($B$2:B2)-TOPLA($C$2:C2) :: O satıra kadar giren eksi çıkan
+
+# E | Hesaplama | İki sütunu çarpıp toplama | topla.çarpım sumproduct adet fiyat genel toplam
+= =TOPLA.ÇARPIM(A2:A100;B2:B100) :: Her satırda A ile B'yi çarpar, hepsini toplar
+* A'da adet, B'de birim fiyat varsa tek formülle genel toplam çıkar.
+
+# E | Hesaplama | Sonuca göre hedef arama | hedef ara goal seek kaç olmalı tersine hesap durum çözümlemesi
+> Veri → Durum Çözümlemesi → Hedef Ara || Data → What-If Analysis → Goal Seek
+- "Ayarlanacak hücre": formülün olduğu hücre.
+- "Sonuç hücre": çıkmasını istediğiniz sayı.
+- "Değişecek hücre": Excel'in değiştireceği hücre. Tamam'a basın.
+* "Kârım 10.000 olsun, fiyat kaç olmalı?" sorusunu çözer.
+
+# E | Hesaplama | Rastgele sayı üretme | rastgele random çekiliş kura randbetween
+= =RASTGELEARADA(1;100) :: 1 ile 100 arasında rastgele tam sayı
+! Dosya her hesaplandığında sayı değişir. Sabitlemek için kopyalayıp "Değerler" olarak yapıştırın.
+
+# E | Hesaplama | Sayıyı yazıya çevirme (yalnız ... TL) | sayıyı yazıya çevir yazıyla rakam yazı fatura çek tutar makro vba yalnız
+- Excel'de bunun hazır formülü yoktur, küçük bir makro gerekir.
+- Alt+F11'e basın. Açılan pencerede Insert → Module seçin.
+- Aşağıdaki kodu kopyalayıp yapıştırın, pencereyi kapatın.
+- Hücreye =YAZIYLA(A2) yazın.
+- Dosyayı "Excel Makro İçerebilen Çalışma Kitabı (.xlsm)" türünde kaydedin.
+= Function YAZIYLA(ByVal s As Double) As String\n  Dim b, o, g, t As String, p As String, n As String\n  Dim tam As Double, kr As Long, i As Long, u As Long\n  b = Split(",BİR,İKİ,ÜÇ,DÖRT,BEŞ,ALTI,YEDİ,SEKİZ,DOKUZ", ",")\n  o = Split(",ON,YİRMİ,OTUZ,KIRK,ELLİ,ALTMIŞ,YETMİŞ,SEKSEN,DOKSAN", ",")\n  g = Split("MİLYAR,MİLYON,BİN,", ",")\n  s = Round(Abs(s), 2): tam = Fix(s): kr = CLng((s - tam) * 100)\n  n = Right("000000000000" & Format(tam, "0"), 12)\n  For i = 0 To 3\n    u = CLng(Mid(n, i * 3 + 1, 3))\n    If u > 0 Then\n      p = ""\n      If u \ 100 > 1 Then p = b(u \ 100)\n      If u \ 100 > 0 Then p = p & "YÜZ"\n      p = p & o((u \ 10) Mod 10) & b(u Mod 10)\n      If i = 2 And u = 1 Then p = ""\n      t = t & p & g(i)\n    End If\n  Next\n  If t = "" Then t = "SIFIR"\n  YAZIYLA = t & " TL"\n  If kr > 0 Then YAZIYLA = YAZIYLA & " " & o(kr \ 10) & b(kr Mod 10) & " KR"\nEnd Function :: Makro kodu (tamamını kopyalayın)
+* 1250,50 → BİNİKİYÜZELLİ TL ELLİ KR
+! Yalnızca kendi dosyanızda kullanın. Kaynağını bilmediğiniz dosyaların makrolarını açmayın.
+
+# E | Arama ve karşılaştırma | Listeden bilgi getirme (DÜŞEYARA) | düşeyara vlookup ara bul getir başka tablodan veri çekme koda göre isim fiyat getir
+= =DÜŞEYARA(A2;Sayfa2!$A$2:$D$500;3;YANLIŞ) :: A2'yi Sayfa2'nin ilk sütununda arar, 3. sütundaki bilgiyi getirir
+= =EĞERHATA(DÜŞEYARA(A2;Sayfa2!$A$2:$D$500;3;YANLIŞ);"Bulunamadı") :: Bulamazsa hata yerine yazı gösterir
+- 1. kısım: aranan değer. 2. kısım: tablo. 3. kısım: tablonun kaçıncı sütunu. 4. kısım: YANLIŞ = birebir eşleşme.
+* A2'de ürün kodu varsa ürün listesinden fiyatını getirir.
+! Aranan değer tablonun İLK sütununda olmalı. Değilse ÇAPRAZARA veya İNDİS/KAÇINCI kullanın.
+! Son kısma YANLIŞ yazmayı unutursanız yanlış satırı getirebilir.
+
+# E | Arama ve karşılaştırma | Kolay arama (ÇAPRAZARA) | çaprazara xlookup düşeyara alternatifi sola doğru arama bul getir
+= =ÇAPRAZARA(A2;Sayfa2!A2:A500;Sayfa2!C2:C500;"Bulunamadı") :: A2'yi A sütununda arar, aynı satırın C'sini getirir
+- 1. kısım: aranan. 2. kısım: aranacak sütun. 3. kısım: getirilecek sütun. 4. kısım: bulunamazsa yazılacak yazı.
+! Excel 2021, 2024 ve Microsoft 365'te vardır. Eski sürümde #AD? hatası verir, DÜŞEYARA kullanın.
+
+# E | Arama ve karşılaştırma | Sola doğru arama (İNDİS ve KAÇINCI) | indis kaçıncı index match sola arama düşeyara sol
+= =İNDİS(A2:A500;KAÇINCI(E2;C2:C500;0)) :: E2'yi C sütununda bulur, aynı satırın A'sını getirir
+! İki alan aynı satırda başlayıp aynı satırda bitmeli. Bütün Excel sürümlerinde çalışır.
+
+# E | Arama ve karşılaştırma | İki listeyi karşılaştırma | karşılaştır iki sütun fark eksik olan ortak aynı mı var mı yok mu liste
+= =EĞER(EĞERSAY($B$2:$B$500;A2)>0;"Var";"Yok") :: A'daki değer B listesinde var mı
+= =EĞER(A2=B2;"Aynı";"Farklı") :: Yan yana iki hücre aynı mı
+- Renkle görmek için: iki sütunu seçin, Giriş → Koşullu Biçimlendirme → Hücre Kurallarını Vurgula → Yinelenen Değerler.
+
+# E | Arama ve karşılaştırma | Sayfada bul ve değiştir | bul değiştir ara kelime arama toplu değiştirme ctrl f ctrl h
+> Giriş → Bul ve Seç → Bul / Değiştir || Home → Find & Select → Find / Replace
+- Bulmak için Ctrl+F, değiştirmek için Ctrl+H tuşuna basın.
+- Bütün sayfalarda aramak için Seçenekler → Konum: Çalışma Kitabı seçin.
+! "Tümünü Değiştir" demeden önce yalnızca ilgili sütunu seçin, yoksa bütün sayfa değişir. Yanlış olursa Ctrl+Z.
+
+# E | Arama ve karşılaştırma | Benzersiz liste çıkarma (tekrarsız) | benzersiz unique tekrarsız liste farklı olanlar kaç farklı müşteri
+= =BENZERSİZ(A2:A100) :: Her değeri bir kez listeler (Excel 2021 ve Microsoft 365)
+= =TOPLA.ÇARPIM((A2:A100<>"")/EĞERSAY(A2:A100;A2:A100&"")) :: Kaç farklı değer var (her sürümde)
+- Eski Excel'de: listeyi başka yere kopyalayın, Veri → Yinelenenleri Kaldır deyin.
+
+# E | Arama ve karşılaştırma | Formülle süzme (FİLTRE) | filtre filter formül şarta uyan satırları listele getir
+= =FİLTRE(A2:D100;B2:B100="Ankara";"Kayıt yok") :: B'de Ankara yazan bütün satırları listeler
+! Excel 2021 ve Microsoft 365'te vardır. Sonuç aşağı doğru yayılır, altındaki hücreler boş olmalı.
+
+# E | Tarih ve saat | İki tarih arasındaki gün sayısı | tarih arası gün fark kaç gün geçti kalan gün datedif etarihli ay yıl
+= =B2-A2 :: Gün farkı (B2 yeni tarih, A2 eski tarih)
+= =A2-BUGÜN() :: A2 tarihine kaç gün kaldı
+= =ETARİHLİ(A2;B2;"m") :: Aradaki tam ay
+= =ETARİHLİ(A2;B2;"y") :: Aradaki tam yıl
+! Sonuç tarih gibi görünürse hücre biçimini "Genel" yapın (Giriş sekmesindeki biçim kutusu).
+! ETARİHLİ yazarken Excel öneri göstermez, yine de çalışır.
+
+# E | Tarih ve saat | Doğum tarihinden yaş hesaplama | yaş doğum tarihi kaç yaşında kıdem hizmet süresi
+= =ETARİHLİ(A2;BUGÜN();"y") :: Yaş (A2 = doğum tarihi)
+= =ETARİHLİ(A2;BUGÜN();"y")&" yıl "&ETARİHLİ(A2;BUGÜN();"ym")&" ay" :: Yıl ve ay olarak (kıdem için de olur)
+
+# E | Tarih ve saat | Bugünün tarihini yazma | bugün tarih otomatik today now şimdi saat ekle değişmeyen sabit tarih
+= =BUGÜN() :: Her gün kendisi güncellenir
+= =ŞİMDİ() :: Tarih ve saat
+- Değişmeyen tarih için formül yerine tarihi elle yazın ya da Ctrl ile noktalı virgül (;) tuşuna basın.
+! Türkçe klavyede noktalı virgül için Shift de gerekir: Ctrl+Shift+;
+
+# E | Tarih ve saat | Tarihe gün, ay veya yıl ekleme | tarih ekle vade sonraki ay 30 gün sonra ödeme günü edate seritarih ay sonu
+= =A2+30 :: 30 gün sonrası
+= =SERİTARİH(A2;1) :: 1 ay sonrası
+= =SERİTARİH(A2;12) :: 1 yıl sonrası
+= =SERİAY(A2;0) :: O ayın son günü
+! Sonuç 46000 gibi bir sayı çıkarsa hücre biçimini "Kısa Tarih" yapın.
+
+# E | Tarih ve saat | İş günü hesaplama (hafta sonu hariç) | iş günü hafta sonu tatil networkdays tamişgünü mesai çalışma günü
+= =TAMİŞGÜNÜ(A2;B2) :: İki tarih arasındaki iş günü sayısı (ilk ve son gün dahil)
+= =TAMİŞGÜNÜ(A2;B2;$F$2:$F$20) :: F sütununa yazdığınız resmi tatilleri de çıkarır
+= =İŞGÜNÜ(A2;10) :: A2'den 10 iş günü sonrası
+
+# E | Tarih ve saat | Tarihten gün, ay ve yılı ayırma | tarih ayır gün adı ay adı yıl pazartesi hangi gün haftanın günü hafta numarası
+= =GÜN(A2) :: Gün
+= =AY(A2) :: Ay (1-12)
+= =YIL(A2) :: Yıl
+= =METNEÇEVİR(A2;"gggg") :: Günün adı (Pazartesi)
+= =METNEÇEVİR(A2;"aaaa") :: Ayın adı (Ocak)
+= =HAFTANINGÜNÜ(A2;2) :: Pazartesi = 1, Pazar = 7
+= =ISOHAFTASAY(A2) :: Yılın kaçıncı haftası
+
+# E | Tarih ve saat | Tarih görünümünü değiştirme | tarih biçimi format gün ay yıl tarih yanlış görünüyor sayı çıkıyor 45000
+> Giriş → Sayı biçimi kutusu → Diğer Sayı Biçimleri || Home → Number Format → More Number Formats
+- Hücreleri seçip Ctrl+1'e basın.
+- "Tarih" listesinden birini seçin ya da "İsteğe Uyarlanmış" kutusuna kendiniz yazın.
+= gg.aa.yyyy :: 05.03.2027
+= gg aaaa yyyy gggg :: 05 Mart 2027 Cuma
+! Tarih yerine 46000 gibi bir sayı görünmesi normaldir, hücrenin biçimini Tarih yapmak yeter.
+
+# E | Tarih ve saat | Tarih yazıyorum ama tarih olarak algılamıyor | tarih metin algılamıyor sıralanmıyor tarih bozuk çevir nokta
+- Tarih hücrenin soluna yaslıysa Excel onu yazı sanıyordur.
+- Sütunu seçin, Veri → Metni Sütunlara Dönüştür deyin.
+- İki kez İleri'ye basın, "Tarih: GAY" seçip Son'a basın.
+= =TARİHSAYISI(A2) :: Yazı halindeki tarihi gerçek tarihe çevirir (sonra biçimini Tarih yapın)
+
+# E | Tarih ve saat | Saat farkı ve çalışma saati toplama | saat fark mesai çalışma süresi dakika toplam saat 24 saat gece vardiya
+= =B2-A2 :: Çıkış - giriş (hücre biçimi Saat olmalı)
+= =MOD(B2-A2;1) :: Gece yarısını geçen vardiya için
+= =(B2-A2)*24 :: Farkı ondalık saat olarak verir (8,5 gibi; biçim Genel)
+- Toplam 24 saati geçince yanlış görünüyorsa Ctrl+1 → İsteğe Uyarlanmış kutusuna [s]:dd yazın.
+= [s]:dd :: 24 saati geçen toplamlar için hücre biçimi
+
+# E | Tarih ve saat | Süresi yaklaşan veya geçen tarihleri renklendirme | vade geçen tarih renklendir uyarı son gün yaklaşan süresi dolan kırmızı
+> Giriş → Koşullu Biçimlendirme → Yeni Kural → Formül kullan || Home → Conditional Formatting → New Rule → Use a formula
+- Tarihleri A2'den başlayarak seçin.
+- "Biçimlendirilecek hücreleri belirlemek için formül kullan"ı seçin, formülü yapıştırın.
+- Biçimlendir düğmesinden rengi seçip Tamam deyin.
+= =VE($A2<>"";$A2<BUGÜN()) :: Tarihi geçmiş olanlar
+= =VE($A2>=BUGÜN();$A2<=BUGÜN()+7) :: Önümüzdeki 7 gün içinde olanlar
+
+# E | Metin işlemleri | Ad ve soyadı ayırma (sütunlara bölme) | ad soyad ayır böl metni sütunlara dönüştür ayırma virgül boşluk text to columns
+> Veri → Metni Sütunlara Dönüştür || Data → Text to Columns
+- Sağdaki sütunun boş olduğundan emin olun, üstüne yazılır.
+- Sütunu seçip komuta basın, "Sınırlandırılmış" seçin, İleri deyin.
+- Boşluk (ya da virgül, noktalı virgül) kutusunu işaretleyip Son'a basın.
+= =SOLDAN(A2;BUL(" ";A2)-1) :: İlk kelime (ad)
+= =KIRP(SAĞDAN(YERİNEKOY(A2;" ";YİNELE(" ";100));100)) :: Son kelime (soyad, iki isimlilerde de doğru)
+! Daha kolayı: yandaki hücreye ilk kişinin adını elle yazıp Ctrl+E'ye basın (Hızlı Doldurma).
+
+# E | Metin işlemleri | Hücreleri birleştirme (ad + soyad) | birleştir yan yana metin ad soyad ve işareti concat iki hücreyi tek hücrede
+= =A2&" "&B2 :: A2 ile B2'yi arada boşlukla birleştirir
+= =METİNBİRLEŞTİR(", ";DOĞRU;A2:A20) :: Bir listeyi virgülle tek hücrede toplar (Excel 2019 ve sonrası)
+= ="Toplam: "&METNEÇEVİR(C2;"#.##0,00")&" TL" :: Yazı ile sayıyı birleştirir
+! "Birleştir ve Ortala" düğmesi yazıları birleştirmez, yalnızca sol üstteki kalır, diğerleri silinir.
+
+# E | Metin işlemleri | Örnekten kendi kendine doldurma (Hızlı Doldurma) | hızlı doldurma flash fill ctrl e otomatik ayır örnek
+> Veri → Hızlı Doldurma || Data → Flash Fill
+- Verinin yanındaki boş sütuna, ilk satır için istediğiniz sonucu elle yazın.
+- Alttaki hücreye geçip Ctrl+E'ye basın. Excel örneğe bakıp gerisini doldurur.
+* A2'de "Ayşe Yılmaz" varken B2'ye "A. Yılmaz" yazıp Ctrl+E → bütün liste aynı şekilde olur.
+! Sonuçları gözden geçirin. Asıl liste değişirse bunlar kendiliğinden güncellenmez.
+
+# E | Metin işlemleri | Büyük harf ve küçük harf yapma | büyük harf küçük harf ilk harf büyük upper lower proper
+= =BÜYÜKHARF(A2) :: HEPSİ BÜYÜK
+= =KÜÇÜKHARF(A2) :: hepsi küçük
+= =YAZIM.DÜZENİ(A2) :: Her Kelimenin İlk Harfi Büyük
+- Asıl hücrelere geçirmek için sonucu kopyalayın, eski sütuna sağ tıklayıp "Değerler" olarak yapıştırın.
+
+# E | Metin işlemleri | Fazla boşlukları silme | boşluk sil kırp trim görünmeyen boşluk temizle baştaki sondaki
+= =KIRP(A2) :: Baştaki, sondaki ve aradaki fazla boşlukları siler
+= =KIRP(YERİNEKOY(A2;DAMGA(160);" ")) :: İnternetten kopyalanan yazılardaki özel boşluğu da siler
+= =YERİNEKOY(A2;" ";"") :: Bütün boşlukları siler
+! DÜŞEYARA'nın bulamamasının en sık nedeni sondaki görünmeyen boşluktur.
+
+# E | Metin işlemleri | Yazının bir parçasını alma | soldan sağdan parçaal left right mid ilk 3 harf son 4 karakter kısmını al
+= =SOLDAN(A2;3) :: İlk 3 karakter
+= =SAĞDAN(A2;4) :: Son 4 karakter
+= =PARÇAAL(A2;5;2) :: 5. karakterden başlayarak 2 karakter
+= =UZUNLUK(A2) :: Kaç karakter olduğu
+= =SOLDAN(A2;BUL("-";A2)-1) :: Tireden önceki kısım
+= =PARÇAAL(A2;BUL("-";A2)+1;100) :: Tireden sonraki kısım
+
+# E | Metin işlemleri | Metin olarak duran sayıları sayıya çevirme | metin sayı çevir yeşil üçgen toplamıyor sıfır çıkıyor sayı olarak algılamıyor value
+- Hücreleri seçin, çıkan sarı ünlemden "Sayıya Dönüştür"ü seçin.
+- Ünlem yoksa: sütunu seçin, Veri → Metni Sütunlara Dönüştür deyip doğrudan Son'a basın.
+= =SAYIYAÇEVİR(A2) :: Yazı halindeki sayıyı gerçek sayıya çevirir
+! Sayılar hücrenin soluna yaslıysa yazı, sağına yaslıysa gerçek sayıdır.
+! Ondalık ayırıcı nokta ise (12.50) önce Ctrl+H ile noktayı virgüle çevirin.
+
+# E | Metin işlemleri | Baştaki sıfır siliniyor (telefon, TC, kod) | sıfır kayboluyor baştaki sıfır 0 telefon numarası tc kimlik barkod iban 16 hane
+- Yazmadan ÖNCE hücreleri seçin, Giriş'teki biçim kutusundan "Metin"i seçin, sonra yazın.
+- Tek hücre için başına kesme işareti koyun: '0532...
+= =METNEÇEVİR(A2;"00000") :: Sayıyı 5 haneye sıfırla tamamlar (42 → 00042)
+! 15 haneden uzun sayıların (kart no gibi) son haneleri 0'a döner. Mutlaka Metin olarak yazın.
+
+# E | Metin işlemleri | Hücre içinde alt satıra geçme | alt satır enter hücre içinde satır alt alta yazma alt enter
+- Yazarken alt satıra geçmek için Alt+Enter'a basın.
+- Uzun yazının kendiliğinden alta kayması için Giriş → Metni Kaydır düğmesine basın.
+= =A2&DAMGA(10)&B2 :: Formülle alt alta yazma (Metni Kaydır açık olmalı)
+
+# E | Metin işlemleri | Belli bir kelime içeriyor mu | içeriyor mu geçiyor mu içinde ara kelime varsa
+= =EĞER(ESAYIYSA(MBUL("market";A2));"Var";"Yok") :: A2'nin içinde "market" geçiyor mu
+= =YERİNEKOY(A2;"eski";"yeni") :: Geçen kelimeyi değiştirir
+
+# E | Satır, sütun ve hücre | Satır veya sütun ekleme | satır ekle sütun ekle araya satır yeni satır insert
+> Giriş → Ekle → Sayfa Satırları / Sütunları Ekle || Home → Insert → Insert Sheet Rows / Columns
+- Soldaki satır numarasına (ya da üstteki sütun harfine) sağ tıklayıp Ekle'yi seçin.
+- Yeni satır seçilenin üstüne, yeni sütun soluna gelir.
+! Birden çok eklemek için önce o kadar satır numarasını birlikte seçin.
+
+# E | Satır, sütun ve hücre | Satır veya sütun silme | satır sil sütun sil kaldır delete
+- Satır numarasına ya da sütun harfine sağ tıklayıp Sil'i seçin.
+- Birbirinden ayrı satırlar için Ctrl basılıyken numaralarına tıklayın.
+! Delete tuşu yalnızca içini boşaltır, satırı kaldırmaz.
+
+# E | Satır, sütun ve hücre | Boş satırları toplu silme | boş satır sil temizle aradaki boşluklar boş olanları kaldır
+> Giriş → Bul ve Seç → Özel Git → Boşluklar || Home → Find & Select → Go To Special → Blanks
+- Her kayıtta mutlaka dolu olan bir sütunu seçin (örneğin isim).
+- Özel Git'ten Boşluklar'ı seçip Tamam deyin.
+- Seçilen hücrelerden birine sağ tıklayın, Sil → Tüm Satır.
+! O sütunu boş ama başka yeri dolu olan satırlar da silinir. Önce dosyanın kopyasını alın.
+
+# E | Satır, sütun ve hücre | Satır veya sütun gizleme ve gösterme | gizle göster gizli satır sütun görünmüyor kayıp açma
+- Gizlemek için satır numarasına ya da sütun harfine sağ tıklayıp Gizle deyin.
+- Göstermek için gizlinin iki yanındakileri birlikte seçin, sağ tıklayıp Göster deyin.
+! A sütunu gizliyse sol üst köşedeki üçgene basıp hepsini seçin, bir sütun harfine sağ tıklayıp Göster deyin.
+
+# E | Satır, sütun ve hücre | Sütun genişliğini yazıya göre ayarlama | sütun genişlik genişlet satır yükseklik sığdır otomatik daralt
+- İki sütun harfinin arasındaki çizgiye çift tıklayın, sütun içindekine göre ayarlanır.
+- Hepsi için: sol üst köşedeki üçgene basın, sonra herhangi iki harfin arasına çift tıklayın.
+- Eşit genişlik için sütunları seçip birinin kenarını çekin.
+
+# E | Satır, sütun ve hücre | Başlık satırını sabitleme (bölmeleri dondurma) | sabitle dondur başlık üst satır kaydırınca kaybolmasın freeze ilk sütun
+> Görünüm → Bölmeleri Dondur || View → Freeze Panes
+- Yalnızca ilk satır için "Üst Satırı Dondur", ilk sütun için "İlk Sütunu Dondur" deyin.
+- İkisi birden için: sabit kalacak satırın altındaki, sütunun sağındaki hücreye tıklayıp (örneğin B2) "Bölmeleri Dondur" deyin.
+- Kaldırmak için aynı yerden "Bölmeleri Çöz" deyin.
+
+# E | Satır, sütun ve hücre | Hücreleri birleştirme ve ortalama (Birleştir ve Ortala) | hücre birleştir ortala merge başlık birleştirmeyi kaldır çöz
+> Giriş → Birleştir ve Ortala || Home → Merge & Center
+- Birleştirilecek hücreleri seçip düğmeye basın. Ayırmak için aynı düğmeye tekrar basın.
+! Birden çok hücre doluysa yalnızca sol üstteki kalır.
+! Birleşik hücreler sıralama ve filtrelemede sorun çıkarır. Listelerin içinde kullanmayın.
+
+# E | Satır, sütun ve hücre | Satırları sütuna çevirme (yatayı dikey yapma) | devrik transpose yatay dikey çevir satır sütun yer değiştir
+- Alanı seçip kopyalayın.
+- Boş bir hücreye sağ tıklayın, Özel Yapıştır deyin.
+- "İşlemi tersine çevir" kutusunu işaretleyip Tamam'a basın.
+= =DEVRİK_DÖNÜŞÜM(A1:D10) :: Asıl veri değişince kendisi de değişir (Excel 2021 ve Microsoft 365)
+
+# E | Satır, sütun ve hücre | Formülsüz, yalnızca değer olarak yapıştırma | değer yapıştır özel yapıştır formülü kaldır sonuç kalsın sabitle paste values
+> Giriş → Yapıştır (alttaki ok) → Değerler || Home → Paste (arrow) → Values
+- Hücreleri kopyalayın.
+- Yapıştırılacak yere sağ tıklayın, "123" yazan Değerler simgesini seçin.
+* Formülleri sonuca çevirmek için kopyaladığınız yerin üstüne aynı şekilde yapıştırın.
+
+# E | Satır, sütun ve hücre | Otomatik sıra numarası verme | sıra no numara 1 2 3 sırala otomatik doldur ardışık numaralandır
+- İlk hücreye 1, altındakine 2 yazın.
+- İkisini seçin, sağ alt köşedeki küçük kareyi aşağı çekin ya da çift tıklayın.
+= =SATIR()-1 :: Satır silinse de sıra bozulmaz (liste 2. satırdan başlıyorsa)
+= =EĞER(B2="";"";BAĞ_DEĞ_DOLU_SAY($B$2:B2)) :: Yalnızca B sütunu dolu olanlara numara verir
+
+# E | Satır, sütun ve hücre | Ay ve gün adlarını otomatik doldurma | ocak şubat pazartesi tarih serisi doldur otomatik ay adları
+- İlk hücreye Ocak (ya da Pazartesi, ya da bir tarih) yazın.
+- Sağ alt köşedeki küçük kareyi çekin, devamı kendiliğinden gelir.
+- Çektikten sonra çıkan küçük simgeden "Haftanın Günlerini Doldur" veya "Ayları Doldur" seçilebilir.
+
+# E | Satır, sütun ve hücre | Aynı şeyi birçok hücreye birden yazma | toplu yaz aynı veri seçili hücrelere ctrl enter boş hücreleri doldur
+- Hücreleri seçin (ayrı hücreler için Ctrl basılı tutun).
+- Yazıyı yazın ve Ctrl+Enter'a basın.
+
+# E | Satır, sütun ve hücre | Yeni sayfa ekleme, adlandırma, kopyalama | sayfa ekle sayfa adı değiştir sayfa kopyala taşı sekme rengi sheet
+- Eklemek için alttaki + işaretine basın.
+- Adını değiştirmek için sayfa adına çift tıklayıp yazın.
+- Kopyalamak için ada sağ tıklayın, Taşı veya Kopyala → "Kopya oluştur"u işaretleyin.
+- Renk için sağ tıklayın → Sekme Rengi.
+! Silinen sayfa Ctrl+Z ile geri gelmez.
+
+# E | Satır, sütun ve hücre | Gizli sayfayı gösterme | sayfa gizle göster gizli sayfa sheet hide kayıp sayfa
+- Alttaki herhangi bir sayfa adına sağ tıklayın, Göster deyin, listeden seçin.
+- Gizlemek için sayfa adına sağ tıklayıp Gizle deyin.
+! Göster soluksa ya gizli sayfa yoktur ya da çalışma kitabı korumalıdır.
+
+# E | Satır, sütun ve hücre | Satırları gruplama (artı eksi ile açıp kapama) | grupla gruplandır artı eksi aç kapa detay topla daralt outline
+> Veri → Gruplandır || Data → Group
+- Satırları (ya da sütunları) seçip Gruplandır deyin.
+- Kenarda çıkan − ve + ile kapatıp açın. Kaldırmak için Grubu Çöz.
+
+# E | Görünüm ve biçim | Para birimi ve binlik ayırıcı gösterme | tl para birimi binlik nokta kuruş biçim lira dolar format sayı
+> Giriş → Sayı biçimi kutusu → Para Birimi || Home → Number Format → Currency
+- Hücreleri seçin, Ctrl+1'e basın, Para Birimi'nden simgeyi seçin.
+= #.##0,00 :: İsteğe Uyarlanmış: 1.250,50
+= #.##0,00 "TL" :: İsteğe Uyarlanmış: 1.250,50 TL
+! TL'yi elle yazmayın. Hücre yazıya döner ve toplanamaz.
+
+# E | Görünüm ve biçim | Şarta göre renklendirme (Koşullu Biçimlendirme) | renklendir koşullu biçimlendirme otomatik renk büyükse kırmızı negatif conditional formatting rengi
+> Giriş → Koşullu Biçimlendirme → Hücre Kurallarını Vurgula || Home → Conditional Formatting → Highlight Cells Rules
+- Hücreleri seçin, "Büyüktür", "Küçüktür", "Metin İçeren" gibi bir kural seçin.
+- Sınırı yazıp rengi seçin, Tamam deyin.
+- Kaldırmak için: Koşullu Biçimlendirme → Kuralları Temizle.
+
+# E | Görünüm ve biçim | Şarta göre bütün satırı renklendirme | satır renklendir tüm satır boya ödendi yeşil koşullu formül
+> Giriş → Koşullu Biçimlendirme → Yeni Kural → Formül kullan || Home → Conditional Formatting → New Rule → Use a formula
+- Bütün listeyi başlık hariç seçin (örneğin A2:F100).
+- "Biçimlendirilecek hücreleri belirlemek için formül kullan"ı seçin, formülü yapıştırıp rengi belirleyin.
+= =$D2="Ödendi" :: D sütununda Ödendi yazan satırlar
+= =$C2<0 :: C sütunu eksi olan satırlar
+! $ yalnızca harfin önünde olmalı ($D2). Satır numarası listenin ilk satırı olmalı.
+
+# E | Görünüm ve biçim | Tekrar edenleri renkle gösterme | aynı olan tekrar eden mükerrer yinelenen renk çift kayıt bul
+> Giriş → Koşullu Biçimlendirme → Hücre Kurallarını Vurgula → Yinelenen Değerler || Home → Conditional Formatting → Highlight Cells Rules → Duplicate Values
+- Sütunu seçip komutu uygulayın, tekrar edenler renklenir.
+= =EĞER(EĞERSAY($A$2:$A$500;A2)>1;"Tekrar";"") :: Yanına yazıyla işaretler
+
+# E | Görünüm ve biçim | Kenarlık (çizgi) ekleme | kenarlık çizgi çerçeve tablo çizgisi border çizgileri yazdır
+> Giriş → Kenarlıklar → Tüm Kenarlıklar || Home → Borders → All Borders
+- Hücreleri seçin, kenarlık düğmesinin yanındaki oktan "Tüm Kenarlıklar"ı seçin.
+! Ekrandaki soluk gri çizgiler yazdırılmaz. Kağıtta çizgi için kenarlık eklemelisiniz.
+
+# E | Görünüm ve biçim | Biçimi başka hücreye kopyalama (Biçim Boyacısı) | biçim boyacısı fırça format painter renk yazı tipi kopyala
+> Giriş → Biçim Boyacısı (fırça) || Home → Format Painter
+- Beğendiğiniz hücreye tıklayın, fırçaya basın, hedef hücreleri seçin.
+- Birçok yere uygulamak için fırçaya çift tıklayın, bitince Esc'e basın.
+
+# E | Görünüm ve biçim | Biçimi temizleme | biçim temizle renk kaldır sıfırla format sil düz
+> Giriş → Temizle → Biçimleri Temizle || Home → Clear → Clear Formats
+- Renk, kenarlık ve yazı tipi gider, içindeki bilgi kalır.
+! Tarihler sayıya döner, sonra biçimlerini tekrar Tarih yapın.
+
+# E | Görünüm ve biçim | Sıfırları gizleme | sıfır gösterme 0 görünmesin gizle boş göster
+- Hücreleri seçip Ctrl+1 → İsteğe Uyarlanmış kutusuna aşağıdakini yazın.
+= #.##0,00;-#.##0,00; :: Sıfırlar boş görünür
+= =EĞER(A2*B2=0;"";A2*B2) :: Formülle sıfır yerine boş gösterir
+
+# E | Görünüm ve biçim | Kılavuz çizgilerini gizleme | kılavuz çizgi gri çizgiler kaldır beyaz sayfa gridlines
+> Görünüm → Kılavuz Çizgileri (işareti kaldırın) || View → Gridlines
+- Kutunun işaretini kaldırın, sayfa bembeyaz olur.
+
+# E | Liste, filtre ve sıralama | Listeyi sıralama (A'dan Z'ye, büyükten küçüğe) | sırala alfabetik büyükten küçüğe tarihe göre sort a z sıralama
+> Veri → Sırala || Data → Sort
+- Listenin içinde bir hücreye tıklayın (tek sütunu seçmeyin).
+- Sırala'ya basın, sütunu ve sırayı seçin, "Verilerimde üstbilgi var" işaretli olsun.
+- İkinci ölçüt için "Düzey Ekle" deyin.
+! Yalnızca bir sütunu seçip sıralarsanız satırlar birbirine karışır. Sorulursa "Seçimi genişlet"i seçin.
+
+# E | Liste, filtre ve sıralama | Filtre koyma (süzme) | filtre süz filtrele ok işareti autofilter belli olanları göster filtreyi kaldır
+> Veri → Filtre || Data → Filter
+- Başlık satırında bir hücreye tıklayıp Filtre'ye basın (kısayol: Ctrl+Shift+L).
+- Başlıktaki oktan istediğiniz değerleri işaretleyin.
+- Tarih ve sayılarda "arasında", "büyüktür" gibi seçenekler aynı okun içindedir.
+- Kaldırmak için Filtre'ye tekrar basın.
+! Listede boş satır varsa filtre orada durur. Önce bütün listeyi seçip filtre koyun.
+
+# E | Liste, filtre ve sıralama | Tekrar eden (aynı) kayıtları silme | aynı olanları sil mükerrer yinelenenleri kaldır tekrar çift kayıt duplicate
+> Veri → Yinelenenleri Kaldır || Data → Remove Duplicates
+- Listenin içine tıklayıp komuta basın.
+- Hangi sütunlar aynıysa tekrar sayılacağını işaretleyin, Tamam deyin.
+- Her kaydın ilki kalır, diğerleri silinir.
+! Silmeden önce dosyanın kopyasını alın. Önce görmek için "Tekrar edenleri renkle gösterme" konusuna bakın.
+
+# E | Liste, filtre ve sıralama | Hücreye açılır liste koyma | açılır liste seçmeli liste veri doğrulama dropdown combobox evet hayır seçenek
+> Veri → Veri Doğrulama → İzin Verilen: Liste || Data → Data Validation → Allow: List
+- Hücreleri seçin, komutu açın, "İzin Verilen" kutusundan Liste'yi seçin.
+- Kaynak kutusuna seçenekleri aralarına noktalı virgül koyarak yazın ya da listenin olduğu hücreleri seçin.
+= Evet;Hayır;Beklemede :: Kaynak kutusuna yazılacak örnek
+- Kaldırmak için aynı pencerede "Tümünü Temizle" deyin.
+
+# E | Liste, filtre ve sıralama | Hücreye yanlış bilgi girilmesini engelleme | veri doğrulama sınırla sadece sayı tarih girilsin hatalı giriş engelle uyarı
+> Veri → Veri Doğrulama || Data → Data Validation
+- Hücreleri seçin, "İzin Verilen"den Tam Sayı, Tarih veya Metin Uzunluğu seçip sınırları yazın.
+- "Hata Uyarısı" sekmesine gösterilecek mesajı yazın.
+= =EĞERSAY($A$2:$A$500;A2)=1 :: Özel seçeneğiyle: aynı kaydın ikinci kez yazılmasını engeller
+! Yapıştırılan bilgiler bu denetimden geçmez.
+
+# E | Liste, filtre ve sıralama | Listeyi tabloya çevirme | tablo yap tablo olarak biçimlendir table otomatik büyüyen renkli satır
+> Ekle → Tablo || Insert → Table
+- Listenin içine tıklayıp komuta basın, "Tablom üst bilgi içeriyor" işaretli olsun.
+- Altına yeni kayıt yazdıkça tablo, formüller ve renkler kendiliğinden uzar.
+- Normale döndürmek için: Tablo Tasarımı → Aralığa Dönüştür.
+
+# E | Özet tablo ve grafik | Özet tablo yapma (PivotTable) | özet tablo pivot rapor müşteriye göre aya göre toplam grupla
+> Ekle → PivotTable || Insert → PivotTable
+- Listenin her sütununda başlık olsun, boş satır olmasın.
+- Listenin içine tıklayıp PivotTable deyin, Tamam'a basın.
+- Sağda çıkan listeden başlıkları sürükleyin: gruplanacak bilgi (müşteri) Satırlar'a, sayı (tutar) Değerler'e.
+* Binlerce satırlık satış listesinden müşteri başına toplam birkaç saniyede çıkar.
+! Asıl liste değişince özet tabloya sağ tıklayıp "Yenile" demelisiniz.
+
+# E | Özet tablo ve grafik | Özet tabloda toplam yerine adet veya aylara göre gösterme | özet tablo say adet ay yıl grupla tarih gruplandır pivot değer alan ayarları
+- Adet için: bir sayıya sağ tıklayın → Değerleri Özetleme Ölçütü → Say.
+- Aylara göre: tarihlerden birine sağ tıklayın → Gruplandır → Ay ve Yıl'ı seçin.
+- Yüzde için: sağ tıklayın → Değer Gösterimi → Genel Toplam Yüzdesi.
+! "Bu seçim gruplandırılamaz" derse tarihlerin bazıları boş ya da yazı halindedir.
+
+# E | Özet tablo ve grafik | Grafik ekleme | grafik çiz sütun pasta çizgi chart diyagram
+> Ekle → Önerilen Grafikler || Insert → Recommended Charts
+- Başlıklarıyla birlikte veriyi seçin, komuta basıp birini seçin.
+- Karşılaştırma için sütun, zaman içinde değişim için çizgi, bütünün payları için pasta uygundur.
+- Başlık ve etiketler için grafiğe tıklayın, sağdaki + işaretini kullanın.
+
+# E | Özet tablo ve grafik | Grafiğe yeni veri ekleme | grafik veri ekle güncelle aralık değiştir grafik değişmiyor seri
+> Grafiğe tıklayın → Grafik Tasarımı → Veri Seç || Click chart → Chart Design → Select Data
+- Komutu açıp yeni veri alanını fareyle seçin.
+- Kolay yol: grafiğe tıklayınca verinin çevresinde çıkan renkli çerçeveyi köşesinden çekip genişletin.
+! Veriyi tabloya çevirirseniz (Ekle → Tablo) grafik kendiliğinden büyür.
+
+# E | Özet tablo ve grafik | Hücre içinde küçük grafik ve veri çubuğu | veri çubuğu mini grafik sparkline hücre içi simge ok renk ölçeği
+> Giriş → Koşullu Biçimlendirme → Veri Çubukları || Home → Conditional Formatting → Data Bars
+- Sayıları seçip Veri Çubukları, Renk Ölçekleri veya Simge Kümeleri'nden birini seçin.
+- Satır yanında küçük çizgi grafik için: Ekle → Mini Grafikler → Çizgi.
+
+# E | Yazdırma | Bütün tabloyu tek sayfaya sığdırma | tek sayfaya sığdır yazdır taşıyor sığmıyor küçült ölçek kağıt print fit
+> Dosya → Yazdır → Ölçeklendirme || File → Print → Scaling
+- En alttaki "Ölçeklendirme Yok" kutusunu açın.
+- Kısa liste için "Sayfayı Bir Sayfaya Sığdır", uzun liste için "Tüm Sütunları Bir Sayfaya Sığdır" seçin.
+- Çok küçülüyorsa kağıdı yatay yapın.
+
+# E | Yazdırma | Yalnızca seçili alanı yazdırma | yazdırma alanı seçili yazdır bir kısmını print area
+> Sayfa Düzeni → Yazdırma Alanı → Yazdırma Alanını Belirle || Page Layout → Print Area → Set Print Area
+- Yazdırılacak hücreleri seçip komuta basın. Kaldırmak için aynı yerden "Yazdırma Alanını Temizle".
+- Bir defalık için: alanı seçin, Dosya → Yazdır → "Seçimi Yazdır".
+
+# E | Yazdırma | Başlık satırını her sayfada yazdırma | başlık her sayfada tekrar yazdır üst satır print titles
+> Sayfa Düzeni → Başlıkları Yazdır || Page Layout → Print Titles
+- "Üstte yinelenecek satırlar" kutusuna tıklayın, başlık satırının numarasına tıklayın, Tamam deyin.
+= $1:$1 :: Kutuya yazılacak değer (başlık 1. satırdaysa)
+
+# E | Yazdırma | Sayfayı yatay yapma ve kenar boşlukları | yatay dikey sayfa yönü kenar boşluğu a4 landscape ortala
+> Sayfa Düzeni → Yönlendirme → Yatay || Page Layout → Orientation → Landscape
+- Kenarları daraltmak için: Sayfa Düzeni → Kenar Boşlukları → Dar.
+- Kağıda ortalamak için: Kenar Boşlukları → Özel Kenar Boşlukları → Sayfada ortala: Yatay.
+
+# E | Yazdırma | Sayfa numarası, üstbilgi ve altbilgi | sayfa numarası üst bilgi alt bilgi header footer logo tarih yazdır excel
+> Ekle → Üst Bilgi ve Alt Bilgi || Insert → Header & Footer
+- Sayfanın üstünde (ya da altında) çıkan kutuya tıklayın, "Sayfa Numarası" düğmesine basın.
+- Normal görünüme dönmek için bir hücreye tıklayıp Görünüm → Normal deyin.
+
+# E | Yazdırma | Sayfanın nereden bölüneceğini ayarlama | sayfa sonu bölünme mavi çizgi page break kesme
+> Görünüm → Sayfa Sonu Önizleme || View → Page Break Preview
+- Mavi çizgileri fareyle çekerek sayfa sınırlarını değiştirin.
+- Normal görünüme dönmek için Görünüm → Normal.
+
+# E | Dosya ve koruma | Excel'i PDF olarak kaydetme | pdf yap çevir kaydet dışa aktar gönder
+> Dosya → Farklı Kaydet → Kayıt türü: PDF || File → Save As → Save as type: PDF
+- F12'ye basın, "Kayıt türü"nden PDF'yi seçip Kaydet deyin.
+- Yalnızca açık sayfa çıkar. Hepsi için aynı pencerede Seçenekler → "Tüm çalışma kitabı".
+! Taşma oluyorsa önce tek sayfaya sığdırma ayarını yapın.
+
+# E | Dosya ve koruma | Dosyaya açılış şifresi koyma | şifre parola dosya kilitle koru encrypt şifrele
+> Dosya → Bilgi → Çalışma Kitabını Koru → Parola ile Şifrele || File → Info → Protect Workbook → Encrypt with Password
+- Parolayı iki kez yazın, dosyayı kaydedin.
+- Kaldırmak için aynı yere girip parolayı silin.
+! Parolayı unutursanız Microsoft dahil kimse dosyayı açamaz. Bir yere not edin.
+
+# E | Dosya ve koruma | Sayfayı değişikliğe karşı kilitleme | sayfa koru kilitle formül silinmesin değiştirilemesin hücre kilidi protect
+> Gözden Geçir → Sayfayı Koru || Review → Protect Sheet
+- Önce değiştirilebilecek hücreleri seçin, Ctrl+1 → Koruma → "Kilitli" işaretini kaldırın.
+- Sonra Sayfayı Koru deyip isterseniz parola yazın.
+- Açmak için: Gözden Geçir → Sayfa Korumasını Kaldır.
+! Bu, kazayla silmeye karşıdır. Gizli bilgi için dosyaya açılış şifresi koyun.
+
+# E | Dosya ve koruma | Kaydetmeden kapattım, dosyayı kurtarma | kurtar kaydetmeden kapandı elektrik gitti kayıp dosya geri getir otomatik kurtarma eski sürüm
+> Dosya → Bilgi → Çalışma Kitabını Yönet → Kaydedilmemiş Çalışma Kitaplarını Kurtar || File → Info → Manage Workbook → Recover Unsaved Workbooks
+- Listeden dosyayı açın ve hemen Farklı Kaydet ile kaydedin.
+- Çökmeden sonra Excel'i açınca solda "Belge Kurtarma" çıkarsa en son tarihliyi seçin.
+! Sıklığı ayarlamak için: Dosya → Seçenekler → Kaydet → Otomatik Kurtarma bilgilerini 5 dakikada bir kaydet.
+
+# E | Dosya ve koruma | CSV veya metin dosyası açma (Türkçe harfler bozuk) | csv txt aç türkçe karakter bozuk utf-8 içe aktar tek sütunda
+> Veri → Metinden/CSV'den || Data → From Text/CSV
+- Çift tıklamak yerine Excel'de boş dosya açıp bu komutu kullanın.
+- "Dosya Kaynağı"nı 65001: Unicode (UTF-8) yapın, harfler düzelmezse 1254: Türkçe'yi deneyin.
+- Sınırlayıcıyı (virgül ya da noktalı virgül) seçip Yükle deyin.
+
+# E | Dosya ve koruma | Hücreye not veya açıklama ekleme | not açıklama yorum ekle kırmızı üçgen comment note
+- Hücreye sağ tıklayın, "Yeni Not" (eski sürümde "Açıklama Ekle") seçin.
+- Silmek için sağ tıklayıp "Notu Sil" deyin.
+
+# E | Dosya ve koruma | Bağlantı (link) ekleme ve kaldırma | link köprü bağlantı internet adresi mail otomatik link kaldır hyperlink
+> Ekle → Bağlantı || Insert → Link
+- Dosyaya, internet sayfasına ya da kitaptaki başka bir sayfaya bağlantı verebilirsiniz.
+- Kaldırmak için sağ tıklayıp "Köprüyü Kaldır" deyin.
+= =KÖPRÜ("#'Sayfa2'!A1";"Sayfa2'ye git") :: Başka sayfaya giden bağlantı
+
+# E | Dosya ve koruma | Dosya "salt okunur" veya "Korumalı Görünüm" açılıyor | salt okunur düzenleyemiyorum korumalı görünüm düzenlemeyi etkinleştir sarı şerit kilitli kullanımda
+- Üstte sarı şerit varsa ve dosyanın kaynağına güveniyorsanız "Düzenlemeyi Etkinleştir"e basın.
+- "Kullanımda" diyorsa dosya başka yerde açıktır, orada kapatın.
+- Yine açılmıyorsa F12 ile başka adla kaydedip kopyada çalışın.
+
+# E | Hatalar ve sorunlar | ##### görünüyor | diyez kare ##### sığmıyor sütun dar
+- Sütun dardır. Sütun harfinin sağ kenarına çift tıklayın, genişler.
+- Yine de geçmiyorsa eksi çıkan bir tarih veya saat vardır, formülü kontrol edin.
+
+# E | Hatalar ve sorunlar | #YOK hatası | yok #n/a na bulunamadı düşeyara bulamıyor hata
+- Aranan değer listede yok demektir. Yazımı ve görünmeyen boşlukları kontrol edin.
+- Biri sayı diğeri yazı olabilir (yazılar sola, sayılar sağa yaslanır).
+- Listenin formülde $ ile sabitlendiğinden emin olun.
+= =EĞERHATA(DÜŞEYARA(A2;$F$2:$H$100;2;YANLIŞ);"") :: Bulamazsa boş gösterir
+= =DÜŞEYARA(KIRP(A2);$F$2:$H$100;2;YANLIŞ) :: Fazla boşlukları temizleyerek arar
+
+# E | Hatalar ve sorunlar | #DEĞER! hatası | değer #value hata yazı ile sayı toplama
+- Sayı olması gereken yerde yazı ya da boşluk vardır (örneğin "150 TL").
+- + yerine TOPLA kullanın, yazıları atlar.
+= =TOPLA(A2;B2) :: A2+B2 yerine
+! TL'yi hücreye yazmayın, hücre biçiminden verin.
+
+# E | Hatalar ve sorunlar | #SAYI/0! hatası | sıfıra bölme #div/0 bölüm hata
+- Bölen hücre boş ya da sıfırdır.
+= =EĞER(B2=0;"";A2/B2) :: B2 boş ya da sıfırsa sonucu boş bırakır
+
+# E | Hatalar ve sorunlar | #AD? hatası | ad #name formül adı yanlış tanımıyor ingilizce
+- Formülün adı yanlış yazılmıştır ya da yazı tırnak içine alınmamıştır.
+- Türkçe Excel VLOOKUP'ı, İngilizce Excel DÜŞEYARA'yı tanımaz. Bu programın altındaki "Excel dili" ayarını kendi Excel'inize göre seçin.
+- Formül yeni olabilir (ÇAPRAZARA, FİLTRE gibi), eski Excel'de bulunmaz.
+
+# E | Hatalar ve sorunlar | #BAŞV! hatası | başv #ref silinen satır sütun bozuk formül
+- Formülün kullandığı satır, sütun ya da sayfa silinmiştir. Hemen Ctrl+Z ile geri alın.
+- Geri alınamıyorsa formüldeki #BAŞV! yerine doğru hücreyi yazın.
+- DÜŞEYARA'da sütun numarası tablonun sütun sayısından büyük olabilir.
+
+# E | Hatalar ve sorunlar | #TAŞMA! ve #SAYI! hatası | taşma #spill sayı #num hata yayılma
+- #TAŞMA!: Formülün sonucu birden çok hücreye yayılacak ama orası dolu. Altındaki ve yanındaki hücreleri boşaltın.
+- #SAYI!: Sonuç hesaplanamıyor. Örneğin ETARİHLİ'de ilk tarih ikinciden büyüktür.
+
+# E | Hatalar ve sorunlar | Formülde hata yerine boş veya yazı gösterme (EĞERHATA) | eğerhata iferror hata gizle hata yerine boş hataları gösterme
+= =EĞERHATA(A2/B2;"") :: Hata çıkarsa boş gösterir
+= =EĞERHATA(A2/B2;0) :: Hata çıkarsa 0 gösterir
+! Bütün hataları gizler. Formülün doğru olduğundan emin olduktan sonra ekleyin.
+
+# E | Hatalar ve sorunlar | Formül hesaplamıyor, yazı olarak görünüyor | formül çalışmıyor görünüyor hesaplamıyor yazı metin güncellenmiyor otomatik hesaplama
+- Hücre biçimi "Metin" olabilir: "Genel" yapın, hücreye çift tıklayıp Enter'a basın.
+- Bütün formüller görünüyorsa: Formüller → Formülleri Göster düğmesini kapatın.
+- Sonuç güncellenmiyorsa: Formüller → Hesaplama Seçenekleri → Otomatik'i seçin.
+- Formülün başında = olduğundan ve = işaretinden önce boşluk olmadığından emin olun.
+
+# E | Hatalar ve sorunlar | "Bu formülle ilgili bir sorun var" uyarısı | formül hatası sorun var virgül noktalı virgül kabul etmiyor parantez
+- Türkçe ayarlı bilgisayarda formül parçaları noktalı virgül (;) ile ayrılır. Yabancı sitelerdeki formüllerde virgül vardır, değiştirin.
+- Açılan her parantez kapanmalı.
+- İnternetten kopyalanan eğik tırnakları (“ ”) düz tırnakla (") değiştirin.
+
+# E | Hatalar ve sorunlar | Döngüsel başvuru uyarısı | döngüsel başvuru circular kendini topluyor uyarı
+- Formül kendi bulunduğu hücreyi de hesaba katıyordur. Örneğin A10'da =TOPLA(A1:A10).
+- Formüller → Hata Denetimi yanındaki ok → Döngüsel Başvurular, sorunlu hücreyi gösterir.
+- Alanı bir satır kısaltın: A10'da =TOPLA(A1:A9).
+
+# E | Hatalar ve sorunlar | Yazdığım sayı tarihe dönüşüyor | sayı tarih oluyor 1/2 3-5 ocak dönüşüyor otomatik
+- Yazmadan önce hücre biçimini "Metin" yapın ya da başına kesme işareti koyun: '3-5
+! Tarihe dönmüş hücreyi sonradan Metin yapmak eski yazıyı geri getirmez, tekrar yazmanız gerekir.
+
+# E | Hatalar ve sorunlar | Excel dosyası çok yavaş veya donuyor | yavaş donuyor kasıyor ağır büyük dosya yanıt vermiyor
+- Ctrl+End'e basın. İmleç verinizin çok altına gidiyorsa aradaki boş satırları seçip silin ve kaydedin.
+- Formüllerde A:A gibi bütün sütun yerine A2:A5000 gibi sınırlı alan kullanın.
+- Bitmiş hesapları "Değerler" olarak yapıştırın.
+- Kullanmadığınız koşullu biçimlendirme kurallarını temizleyin.
+
+# E | Hatalar ve sorunlar | Ok tuşları hücre yerine sayfayı kaydırıyor | scroll lock ok tuşları kayıyor kaydırma kilidi
+- Kaydırma Kilidi (Scroll Lock) açıktır. Klavyedeki ScrLk tuşuna basın.
+- Tuş yoksa: Başlat'a "Ekran Klavyesi" yazıp açın, ScrLk düğmesine basın.
+
+# E | Kısayollar | En çok işe yarayan Excel kısayolları | kısayol tuş klavye shortcut hızlı
+- Ctrl+Z geri al, Ctrl+Y yinele
+- F2 hücrenin içine gir, F4 hücreyi $ ile sabitle
+- Ctrl+1 hücre biçimi penceresi
+- Alt+Enter hücre içinde alt satır
+- Ctrl+E hızlı doldurma
+- Ctrl+Shift+L filtre aç / kapat
+- Ctrl+S kaydet, F12 farklı kaydet, Ctrl+P yazdır
+
+# E | Kısayollar | Hızlı gezinme ve seçme kısayolları | listenin sonuna git son satır seç tümünü seç ctrl ok shift
+- Ctrl+Ok tuşu: listenin en sonuna / başına gider
+- Ctrl+Shift+Ok tuşu: listenin sonuna kadar seçer
+- Ctrl+Home: A1'e gider, Ctrl+End: son dolu hücreye gider
+- Ctrl+Boşluk: bütün sütunu, Shift+Boşluk: bütün satırı seçer
+- Ctrl+A: bütün listeyi seçer
+- Ctrl+PageDown / PageUp: sonraki / önceki sayfa
+- F5: yazdığınız hücreye gider (örneğin B500)

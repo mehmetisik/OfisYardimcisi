@@ -1,0 +1,318 @@
+# W | Sayfa düzeni | Sayfa numarası ekleme | sayfa numarası numara ekle alt köşe page number
+> Ekle → Sayfa Numarası || Insert → Page Number
+- "Sayfanın Altı"ndan bir görünüm seçin.
+- Çıkmak için yazı alanına çift tıklayın.
+- Kaldırmak için: Ekle → Sayfa Numarası → Sayfa Numaralarını Kaldır.
+
+# W | Sayfa düzeni | Kapakta sayfa numarası olmasın | kapak ilk sayfa numarasız ikinci sayfadan başlat ilk sayfada farklı
+- Sayfa numarasına çift tıklayın.
+- Üstte açılan sekmede "İlk Sayfada Farklı" kutusunu işaretleyin.
+- İkinci sayfa 1'den başlasın isterseniz: Ekle → Sayfa Numarası → Sayfa Numaralarını Biçimlendir → Başlangıç: 0.
+
+# W | Sayfa düzeni | Sayfa numarasını istediğim sayfadan başlatma | numara üçüncü sayfadan başlasın tez ödev bölüm öncekine bağla
+- Numaranın başlayacağı sayfanın en başına tıklayın.
+- Düzen → Kesmeler → Bölüm Sonları: Sonraki Sayfa deyin.
+- O sayfanın altına çift tıklayın, "Öncekine Bağla" düğmesini kapatın.
+- Ekle → Sayfa Numarası ile numarayı ekleyin.
+- Sayfa Numaralarını Biçimlendir → Başlangıç: 1 yapın.
+- Önceki sayfalarda numara varsa oradan silin.
+
+# W | Sayfa düzeni | Tek bir sayfayı yatay yapma | yatay sayfa dikey yönlendirme landscape bir sayfa yan
+> Düzen → Yönlendirme → Yatay || Layout → Orientation → Landscape
+- Bütün belge için doğrudan bu komut yeter.
+- Yalnızca bir sayfa için: o sayfadaki her şeyi seçin.
+- Düzen → Kenar Boşlukları → Özel Kenar Boşlukları'nı açın.
+- Yatay'ı seçin, "Uygulama yeri: Seçili metin" yapıp Tamam deyin.
+
+# W | Sayfa düzeni | Kenar boşluklarını ayarlama | kenar boşluğu 2,5 cm margin sayfa kenarı daralt
+> Düzen → Kenar Boşlukları || Layout → Margins
+- Hazır olanlardan birini ya da "Özel Kenar Boşlukları"nı seçip cm olarak yazın.
+
+# W | Sayfa düzeni | Yeni sayfaya geçme (sayfa sonu) | yeni sayfa sayfa sonu geç ctrl enter page break
+> Ekle → Sayfa Sonu || Insert → Page Break
+- Ctrl+Enter'a basın, imleç yeni sayfaya geçer.
+! Enter'a art arda basarak geçmeyin. Üste bir satır ekleyince her şey kayar.
+
+# W | Sayfa düzeni | Boş sayfayı silme | boş sayfa sil silinmiyor son sayfa fazla sayfa kaldır
+- Giriş sekmesindeki ¶ düğmesine basın, gizli işaretler görünür.
+- Boş sayfadaki ¶ işaretlerini ve "Sayfa Sonu" yazısını seçip Delete'e basın.
+- Tablodan sonra kalan boş sayfada ¶ silinmez: onu seçip yazı boyutunu 1 yapın.
+- İşi bitince ¶ düğmesini kapatın.
+
+# W | Sayfa düzeni | Üstbilgi ve altbilgi (her sayfada logo, yazı) | üst bilgi alt bilgi header footer logo her sayfada antetli
+> Ekle → Üst Bilgi / Alt Bilgi || Insert → Header / Footer
+- Sayfanın en üstüne çift tıklamak da aynı işi görür.
+- Yazıyı ya da logoyu (Ekle → Resimler) koyun, çıkmak için gövdeye çift tıklayın.
+
+# W | Sayfa düzeni | Sayfayı iki sütuna bölme | sütun iki sütun gazete ikiye böl columns
+> Düzen → Sütunlar → İki || Layout → Columns → Two
+- Yalnızca bir bölüm için önce o yazıyı seçin.
+- Sağdaki sütuna elle geçmek için: Düzen → Kesmeler → Sütun.
+
+# W | Sayfa düzeni | Filigran ekleme (TASLAK, GİZLİDİR) | filigran arka plan yazı silik watermark taslak gizli logo
+> Tasarım → Filigran || Design → Watermark
+- Hazır olanı seçin ya da "Özel Filigran" ile kendi yazınızı veya resminizi koyun.
+- Kaldırmak için: Filigran → Filigranı Kaldır.
+
+# W | Sayfa düzeni | Sayfa kenarlığı (çerçeve) ekleme | sayfa kenarlığı çerçeve süslü kenar border
+> Tasarım → Sayfa Kenarlıkları || Design → Page Borders
+- Kutu'yu seçin, çizgi ya da Sanat kutusundan desen seçip Tamam deyin.
+- Yalnızca ilk sayfa için "Uygulama yeri"ni değiştirin.
+
+# W | Sayfa düzeni | A4 kağıt boyutunu ayarlama | a4 a5 kağıt boyutu sayfa boyutu letter zarf
+> Düzen → Boyut → A4 || Layout → Size → A4
+- Listede yoksa "Diğer Kağıt Boyutları"ndan ölçüyü yazın.
+
+# W | Yazı ve paragraf | Satır aralığını ayarlama | satır aralığı 1,5 boşluk paragraf arası line spacing sıklaştır
+> Giriş → Satır ve Paragraf Aralığı || Home → Line and Paragraph Spacing
+- Yazıyı seçin (hepsi için Ctrl+A), 1,0 / 1,15 / 1,5 gibi değeri seçin.
+- Paragraflar arasında fazladan boşluk varsa aynı menüden "Paragraftan Sonraki Boşluğu Kaldır" deyin.
+
+# W | Yazı ve paragraf | Yazıyı iki yana yaslama ve ortalama | iki yana yasla ortala hizala sola sağa justify
+> Giriş → İki Yana Yasla || Home → Justify
+- Yazıyı seçip Paragraf bölümündeki hizalama düğmelerinden birine basın.
+! Kelimeler çok açılıyorsa satır sonunda Shift+Enter vardır, yerine Enter kullanın.
+
+# W | Yazı ve paragraf | Paragraf başı girintisi | girinti paragraf başı tab içeriden başlat 1,25 ilk satır
+- Paragrafları seçin, sağ tıklayıp Paragraf'ı açın.
+- "Özel" kutusundan "İlk satır"ı seçin, değer 1,25 cm olsun.
+! Boşluk tuşuyla girinti vermeyin, satırlar düzgün durmaz.
+
+# W | Yazı ve paragraf | Büyük harf / küçük harf değiştirme | büyük harf küçük harf çevir caps lock açık kalmış shift f3
+> Giriş → Büyük/Küçük Harf Değiştir (Aa) || Home → Change Case (Aa)
+- Yazıyı seçip Shift+F3'e art arda basın: küçük, İlk Harf Büyük, BÜYÜK sırayla değişir.
+
+# W | Yazı ve paragraf | Madde işareti ve numaralı liste | madde işareti numara liste nokta sıralı bullet 1 2 3
+> Giriş → Madde İşaretleri / Numaralandırma || Home → Bullets / Numbering
+- Satırları seçip düğmeye basın.
+- Alt maddeye inmek için Tab, geri çıkmak için Shift+Tab.
+- Listeden çıkmak için iki kez Enter'a basın.
+
+# W | Yazı ve paragraf | Liste numarası yanlış devam ediyor, 1'den başlatma | numara 1'den başlat devam et liste numarası yanlış yeniden başlat
+- Yanlış numaraya sağ tıklayın.
+- "1'den Yeniden Başlat" ya da "Numaralandırmaya Devam Et"i seçin.
+
+# W | Yazı ve paragraf | Üst simge ve alt simge (m², H₂O) | m2 metrekare üst simge alt simge küçük rakam üs h2o derece
+> Giriş → Üst Simge (x²) / Alt Simge (x₂) || Home → Superscript / Subscript
+- Küçülecek rakamı seçip düğmeye basın. Kapatmak için tekrar basın.
+- Hazır karakterler, kopyalayıp yapıştırabilirsiniz:
+= m² :: metrekare
+= m³ :: metreküp
+= °C :: derece
+
+# W | Yazı ve paragraf | Özel karakter ve simge ekleme | simge sembol özel karakter tik işareti ok telif euro derece symbol
+> Ekle → Simge → Diğer Simgeler || Insert → Symbol → More Symbols
+- Kopyalayıp yapıştırabileceğiniz hazır simgeler:
+= ✓ :: tik
+= → :: ok
+= ≤ ≥ ≠ ± :: matematik
+= € £ ₺ :: para
+
+# W | Yazı ve paragraf | Yazının üstünü çizme | üstü çizili üzerini çiz strikethrough iptal
+> Giriş → Üstü Çizili (ab) || Home → Strikethrough
+- Yazıyı seçip düğmeye basın.
+
+# W | Yazı ve paragraf | Biçimi temizleme, düz yazıya çevirme | biçim temizle düz yazı format sil sıfırla
+> Giriş → Tüm Biçimlendirmeyi Temizle || Home → Clear All Formatting
+- Yazıyı seçip düğmeye basın ya da Ctrl+Boşluk'a basın.
+
+# W | Yazı ve paragraf | İnternetten kopyalayınca biçim bozuluyor | kopyala yapıştır biçim bozuk internetten sadece metin renk arka plan paste
+> Giriş → Yapıştır (alttaki ok) → Yalnızca Metni Koru || Home → Paste (arrow) → Keep Text Only
+- Sağ tıklayınca çıkan "A" simgesi de aynı işi yapar.
+- Hep böyle olsun isterseniz: Yapıştır → Varsayılan Yapıştırmayı Ayarla → "Diğer programlardan": Yalnızca Metni Koru.
+
+# W | Yazı ve paragraf | Biçimi başka yazıya kopyalama (Biçim Boyacısı) | biçim boyacısı fırça format kopyala aynı yazı tipi
+> Giriş → Biçim Boyacısı || Home → Format Painter
+- Beğendiğiniz yazıyı seçin, fırçaya basın, hedef yazıyı seçin.
+- Birçok yer için fırçaya çift tıklayın, bitince Esc'e basın.
+
+# W | Yazı ve paragraf | Varsayılan yazı tipini değiştirme | varsayılan yazı tipi times new roman 12 punto hep aynı font default
+- Giriş sekmesinde Yazı Tipi bölümünün sağ altındaki küçük oka basın.
+- Yazı tipini ve boyutu seçin, "Varsayılan Olarak Ayarla"ya basın.
+- "Normal şablonunu temel alan tüm belgeler"i seçin.
+
+# W | Yazı ve paragraf | Noktalı çizgi ve hizalı yazı (sekme) | noktalı çizgi sekme tab hizala iki nokta form menü fiyat nokta nokta
+- Cetvel görünmüyorsa Görünüm → Cetvel'i açın, hizalanacak yere cetvelde bir kez tıklayın.
+- Çıkan küçük işarete çift tıklayın, "Öncü" bölümünden 2 (noktalı) seçip Tamam deyin.
+- Yazıda Tab'a basınca araya noktalar dolar.
+
+# W | Yazı ve paragraf | Kelimeyi bulma ve toplu değiştirme | bul değiştir ara kelime değiştir toplu ctrl f ctrl h
+> Giriş → Değiştir || Home → Replace
+- Bulmak için Ctrl+F, değiştirmek için Ctrl+H'ye basın.
+- Bir şeyi toptan silmek için "Yeni değer" kutusunu boş bırakın.
+
+# W | Tablo | Tablo ekleme, satır ve sütun ekleme | tablo ekle satır sütun ekle çiz table
+> Ekle → Tablo || Insert → Table
+- Kutucuklardan satır ve sütun sayısını seçin.
+- Son hücrede Tab'a basınca yeni satır eklenir.
+- Araya eklemek için hücreye sağ tıklayın → Ekle.
+- Silmek için sağ tıklayın → Hücreleri Sil → Tüm satırı / sütunu sil.
+
+# W | Tablo | Tabloyu sayfaya sığdırma | tablo sığmıyor taşıyor sayfaya sığdır genişlik otomatik autofit
+- Tabloya tıklayın, üstte çıkan Düzen sekmesine (Tablo Düzeni) geçin.
+- Otomatik Sığdır → Pencereyi Otomatik Sığdır deyin.
+
+# W | Tablo | Tablo başlığını her sayfada tekrarlama | tablo başlık her sayfa tekrar uzun tablo header row
+- Tablonun ilk satırına tıklayın.
+- Tablo Düzeni sekmesinde "Üst Bilgi Satırlarını Yinele"ye basın.
+
+# W | Tablo | Tablo çizgilerini gizleme | tablo çizgi görünmesin kenarlık kaldır görünmez tablo
+- Tabloyu sol üst köşesindeki işaretten seçin.
+- Giriş → Kenarlıklar → Kenarlık Yok deyin.
+
+# W | Tablo | Hücre birleştirme ve yazıyı ortalama | hücre birleştir böl ortala tablo yazı dikey yön
+- Hücreleri seçin, sağ tıklayıp "Hücreleri Birleştir" deyin.
+- Ortalamak için Tablo Düzeni sekmesindeki dokuz hizalama düğmesinden ortadakine basın.
+- Yazıyı dik yazmak için aynı yerdeki "Metin Yönü"ne basın.
+
+# W | Tablo | Word tablosunda toplama yapma | word toplam tablo formül sum topla
+> Tablo Düzeni → Formül || Table Layout → Formula
+- Sonucun geleceği hücreye tıklayıp Formül'e basın.
+- Üstteki sayılar için =SUM(ABOVE), soldakiler için =SUM(LEFT) yazıp Tamam deyin.
+! Sayılar değişince sonuç kendiliğinden değişmez. Sonuca tıklayıp F9'a basın.
+
+# W | Tablo | Excel tablosunu Word'e koyma | excelden worde tablo kopyala yapıştır bağlantılı aktar
+- Excel'de hücreleri kopyalayın, Word'de Ctrl+V'ye basın.
+- Excel değişince Word de değişsin isterseniz: Yapıştır → Özel Yapıştır → Bağlantı yapıştır → Microsoft Excel Çalışma Sayfası Nesnesi.
+! Bağlantılı tabloda Excel dosyasının yerini değiştirmeyin.
+
+# W | Resim ve şekil | Resmi serbestçe taşıma (metni kaydır) | resim oynamıyor taşınmıyor hareket yazının önüne arkasına metni kaydır wrap serbest
+- Resme tıklayın, yanında çıkan yay biçimli Düzen Seçenekleri simgesine basın.
+- "Kare" seçerseniz yazı çevresinden dolaşır, "Metnin Önünde" seçerseniz istediğiniz yere çekersiniz.
+
+# W | Resim ve şekil | Resmi kırpma ve boyutlandırma | resim kırp kes küçült büyüt boyut cm crop
+> Resme tıklayın → Resim Biçimi → Kırp || Click picture → Picture Format → Crop
+- Siyah kenarları içeri çekip Enter'a basın.
+- Boyut için köşesinden çekin. Kenarından çekerseniz resim ezilir.
+- Tam ölçü için Resim Biçimi sekmesinin sağındaki yükseklik ve genişliği cm olarak yazın.
+
+# W | Resim ve şekil | Resmin arka planını silme | arka plan sil resim şeffaf imza kaldır background
+> Resme tıklayın → Resim Biçimi → Arka Planı Kaldır || Click picture → Picture Format → Remove Background
+- Pembe yerler silinecek demektir. "Korunacak Alanları İşaretle" ile düzeltin, "Değişiklikleri Koru"ya basın.
+
+# W | Resim ve şekil | Resimli dosyanın boyutunu küçültme | dosya boyutu büyük küçült sıkıştır mail resim mb compress
+> Resme tıklayın → Resim Biçimi → Resimleri Sıkıştır || Click picture → Picture Format → Compress Pictures
+- "Yalnızca bu resme uygula" işaretini kaldırın.
+- E-posta (96 ppi) ya da Web (150 ppi) seçip Tamam deyin, dosyayı kaydedin.
+! Resim kalitesi kalıcı olarak düşer. Önce dosyanın kopyasını alın.
+
+# W | Resim ve şekil | Metin kutusu ve şekil ekleme | metin kutusu şekil ok kutu çiz textbox gruplama
+> Ekle → Şekiller / Metin Kutusu || Insert → Shapes / Text Box
+- Şeklin içine yazmak için sağ tıklayıp "Metin Ekle" deyin.
+- Birlikte taşımak için Ctrl basılıyken hepsine tıklayın, sağ tıklayın → Gruplandır.
+
+# W | Uzun belge, ödev ve tez | Otomatik içindekiler sayfası yapma | içindekiler tablosu otomatik başlık stil tez ödev table of contents
+> Başvurular → İçindekiler Tablosu || References → Table of Contents
+- Önce belgedeki her başlığı seçip Giriş → Stiller'den "Başlık 1" yapın (alt başlıklar "Başlık 2").
+- İçindekilerin geleceği boş sayfaya tıklayın, komuttan bir görünüm seçin.
+- Belge değişince içindekilere sağ tıklayın → Alanı Güncelleştir → Tüm tabloyu güncelleştir.
+
+# W | Uzun belge, ödev ve tez | Başlık stilinin görünümünü değiştirme | başlık stili mavi renk değiştir stil düzenle yazı tipi başlık 1
+- Bir başlığı istediğiniz gibi biçimlendirin (siyah, 12 punto gibi).
+- Giriş → Stiller'de "Başlık 1"e sağ tıklayın → "Başlık 1 Öğesini Seçime Uyacak Biçimde Güncelleştir".
+- Bütün Başlık 1'ler bir anda aynı olur.
+
+# W | Uzun belge, ödev ve tez | Dipnot ekleme | dipnot kaynak sayfa altı açıklama footnote son not
+> Başvurular → Dipnot Ekle || References → Insert Footnote
+- Kelimenin sonuna tıklayıp komuta basın, sayfanın altına yazın.
+- Silmek için yazının içindeki küçük numarayı silin, alttaki kendiliğinden gider.
+
+# W | Uzun belge, ödev ve tez | Kaynakça yapma | kaynakça alıntı apa kaynak ekle bibliyografya tez
+> Başvurular → Alıntı Ekle → Yeni Kaynak Ekle || References → Insert Citation → Add New Source
+- Kitap ya da site bilgisini doldurun, yazıya (Yazar, Yıl) eklenir.
+- Belgenin sonunda Başvurular → Kaynakça ile listeyi çıkarın.
+- Biçimi (APA, MLA) aynı sekmedeki Stil kutusundan seçin.
+
+# W | Uzun belge, ödev ve tez | Resim ve tabloya numaralı yazı ekleme (Şekil 1) | şekil 1 tablo 1 resim yazısı caption şekiller listesi
+> Başvurular → Resim Yazısı Ekle || References → Insert Caption
+- Resme tıklayıp komuta basın, etiketi (Şekil / Tablo) seçip açıklamayı yazın.
+- Liste için: Başvurular → Şekiller Tablosu Ekle.
+
+# W | Uzun belge, ödev ve tez | Kelime ve karakter sayısı | kelime sayısı kaç kelime karakter say word count
+> Gözden Geçir → Sözcük Sayımı || Review → Word Count
+- Sayı sol altta da görünür. Bir bölüm için önce o yazıyı seçin.
+
+# W | Denetleme ve paylaşma | Yazım hatalarını denetleme | yazım denetimi kırmızı çizgi imla hata f7 dil türkçe spelling
+> Gözden Geçir → Yazım ve Dil Bilgisi || Review → Spelling & Grammar
+- F7'ye basın ya da altı kırmızı çizili kelimeye sağ tıklayıp doğrusunu seçin.
+- Her kelime kırmızıysa dil yanlıştır: Ctrl+A, sonra Gözden Geçir → Dil → Yazım Denetleme Dilini Ayarla → Türkçe.
+
+# W | Denetleme ve paylaşma | Yapılan değişiklikleri izleme | değişiklikleri izle düzeltme kırmızı yazı kabul et reddet track changes
+> Gözden Geçir → Değişiklikleri İzle || Review → Track Changes
+- Açıkken her ekleme ve silme renkli görünür.
+- Bitirirken: Kabul Et → Tüm Değişiklikleri Kabul Et ve İzlemeyi Durdur.
+! Göndermeden önce kabul ya da reddedin, yoksa karşı taraf eski halini de görür.
+
+# W | Denetleme ve paylaşma | Açıklama (yorum) ekleme ve silme | yorum açıklama ekle sil kenarda comment not
+> Gözden Geçir → Yeni Açıklama || Review → New Comment
+- Yazıyı seçip komuta basın.
+- Hepsini silmek için: Sil düğmesinin oku → Belgedeki Tüm Açıklamaları Sil.
+
+# W | Denetleme ve paylaşma | Excel listesinden toplu mektup, etiket, davetiye | adres mektup birleştirme toplu mektup isim etiket davetiye mail merge excel listesi
+> Postalar → Adres Mektup Birleştirmeyi Başlat || Mailings → Start Mail Merge
+- Excel listesinin ilk satırında başlıklar (Ad, Adres) olsun, dosya kapalı olsun.
+- Word'de mektubu yazın. Postalar → Alıcıları Seç → Varolan Listeyi Kullan ile Excel dosyasını seçin.
+- İsmin geleceği yere tıklayıp "Birleştirme Alanı Ekle"den Ad'ı seçin.
+- "Sonuçları Önizle" ile bakın, "Son ve Birleştir → Tek Tek Belgeleri Düzenle" ile hepsini oluşturun.
+
+# W | Dosya, yazdırma ve koruma | Word'ü PDF yapma | pdf yap çevir kaydet dönüştür
+> Dosya → Farklı Kaydet → Kayıt türü: PDF || File → Save As → Save as type: PDF
+- F12'ye basın, "Kayıt türü"nden PDF'yi seçip Kaydet deyin.
+
+# W | Dosya, yazdırma ve koruma | PDF dosyasını Word'de düzenleme | pdf word çevir düzenle aç dönüştür
+> Dosya → Aç → PDF dosyasını seçin || File → Open → choose the PDF
+- Word uyarı verir, Tamam deyin, PDF'yi düzenlenebilir belgeye çevirir.
+! Yazı ağırlıklı PDF'lerde iyi çalışır. Taranmış kağıtlarda ve karışık tablolarda bozulma olur.
+
+# W | Dosya, yazdırma ve koruma | Belgeye şifre koyma | şifre parola belge kilitle koru encrypt
+> Dosya → Bilgi → Belgeyi Koru → Parola ile Şifrele || File → Info → Protect Document → Encrypt with Password
+- Parolayı iki kez yazın, dosyayı kaydedin. Kaldırmak için aynı yerden parolayı silin.
+! Parolayı unutursanız belge açılamaz.
+
+# W | Dosya, yazdırma ve koruma | Kaydetmeden kapattım, belgeyi kurtarma | kurtar kaydetmeden kapandı elektrik gitti kayıp belge geri getir
+> Dosya → Bilgi → Belgeyi Yönet → Kaydedilmemiş Belgeleri Kurtar || File → Info → Manage Document → Recover Unsaved Documents
+- Listeden belgeyi açın ve hemen kaydedin.
+! Sıklık için: Dosya → Seçenekler → Kaydet → Otomatik Kurtarma bilgilerini 5 dakikada bir kaydet.
+
+# W | Dosya, yazdırma ve koruma | Yalnızca belli sayfaları yazdırma | yazdır belli sayfa seçili arkalı önlü çift taraflı print sayfa aralığı
+> Dosya → Yazdır || File → Print
+- "Sayfalar" kutusuna sayfa numaralarını yazın.
+= 1-3;5;8 :: 1'den 3'e kadar, 5 ve 8. sayfalar (kabul etmezse ; yerine , kullanın)
+- Arkalı önlü için "Tek Taraflı Yazdır" kutusundan "İki Tarafa da Yazdır"ı seçin.
+
+# W | Dosya, yazdırma ve koruma | Bir kağıda iki sayfa yazdırma | bir kağıda iki sayfa küçük yazdır kağıt tasarrufu yaprak başına
+> Dosya → Yazdır → Yaprak Başına 1 Sayfa || File → Print → 1 Page Per Sheet
+- En alttaki bu kutuyu açıp "Yaprak Başına 2 Sayfa" seçin.
+
+# W | Sorunlar | Yazarken sonraki harfler siliniyor | harf siliniyor üzerine yazıyor insert üzerine yaz
+- Insert (Ins) tuşuna yanlışlıkla basılmıştır. Bir kez daha basın.
+- Dizüstünde Fn ile birlikte basmak gerekebilir.
+
+# W | Sorunlar | Kendiliğinden düzeltmeyi kapatma | otomatik düzeltme kendi değiştiriyor büyük harf yapıyor autocorrect kapat i harfi
+> Dosya → Seçenekler → Yazım Denetleme → Otomatik Düzeltme Seçenekleri || File → Options → Proofing → AutoCorrect Options
+- İstemediğiniz kutuların işaretini kaldırın.
+- Bir defalık için düzeltmeden hemen sonra Ctrl+Z'ye basın.
+
+# W | Sorunlar | Çizgi yapıp Enter'a basınca silinmeyen çizgi çıktı | silinmeyen çizgi yatay çizgi kaldır --- kenarlık
+- Çizginin hemen üstündeki satıra tıklayın.
+- Giriş → Kenarlıklar → Kenarlık Yok deyin.
+
+# W | Sorunlar | Yazıda garip işaretler (¶ ve noktalar) görünüyor | paragraf işareti nokta garip işaretler gizli karakter göster
+- Giriş sekmesindeki ¶ düğmesine basın, kapanır. Bu işaretler zaten yazdırılmaz.
+
+# W | Kısayollar | En çok işe yarayan Word kısayolları | kısayol tuş klavye shortcut hızlı
+- Ctrl+Z geri al, Ctrl+Y yinele
+- Ctrl+Enter yeni sayfa, Shift+Enter paragraf açmadan alt satır
+- Shift+F3 büyük / küçük harf
+- Ctrl+Boşluk yazı biçimini temizle
+- Shift+F5 en son yazdığınız yere dön
+- F7 yazım denetimi, F9 alanı güncelle
+- Ctrl+S kaydet, F12 farklı kaydet, Ctrl+P yazdır
+! Kalın ve italik kısayolları Word'ün diline göre değişir. Fareyi düğmenin üstünde tutunca kısayolu yazar.
+
+# W | Kısayollar | Hızlı seçme ve gezinme (Word) | seç kelime paragraf tümünü seç fare çift tıkla belgenin başı sonu
+- Çift tık: kelimeyi, üç tık: paragrafı seçer
+- Ctrl+A: her şeyi seçer
+- Ctrl+Home / Ctrl+End: belgenin başı / sonu
+- Ctrl+Sil (Backspace): önceki kelimeyi siler
+- Bir yere tıklayıp Shift basılıyken başka yere tıklamak: arasını seçer
